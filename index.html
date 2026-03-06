@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feruza Sharipova - Modern Portfolio</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; scroll-behavior: smooth; }
+    body { background:#f4f6f8; color:#333; }
+
+    a { text-decoration:none; color:inherit; }
+    
+    /* Header */
+    header {
+      position: fixed;
+      width: 100%;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 15px 0;
+      transition: 0.3s;
+    }
+    header.scrolled { background: rgba(0,0,0,0.9); }
+    
+    header nav {
+      display:flex;
+      justify-content:center;
+      gap:30px;
+    }
+    header nav a {
+      color:white;
+      font-weight:600;
+      padding:5px 10px;
+      transition: 0.3s;
+    }
+    header nav a:hover { color:#ffdd59; }
+    
+    /* Hero */
+    .hero {
+      height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=1950&q=80') center/cover fixed;
+      color:white;
+      position: relative;
+    }
+    .hero::after {
+      content:"";
+      position:absolute;
+      top:0; left:0;
+      width:100%; height:100%;
+      background: rgba(0,0,0,0.5);
+    }
+    .hero h1 {
+      position: relative;
+      font-size:3rem;
+      animation: fadeInUp 2s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      0% {opacity:0; transform:translateY(50px);}
+      100% {opacity:1; transform:translateY(0);}
+    }
+
+    /* Sections */
+    section { padding:80px 20px; max-width:1000px; margin:auto; }
+    section h2 { text-align:center; margin-bottom:50px; font-size:2.5rem; color:#2575fc; }
+
+    /* About */
+    .about-content {
+      display:flex; flex-wrap:wrap; gap:40px; justify-content:center; align-items:center;
+    }
+    .about-text, .about-image { flex:1 1 400px; }
+    .about-text p { font-size:1.1rem; margin-bottom:20px; opacity:0; transform:translateX(-30px); animation: fadeInLeft 1.5s forwards; }
+    .about-image img { width:100%; border-radius:20px; box-shadow:0 10px 30px rgba(0,0,0,0.2); transform:scale(0.95); transition:0.5s; }
+    .about-image img:hover { transform:scale(1); }
+
+    @keyframes fadeInLeft {
+      to { opacity:1; transform:translateX(0); }
+    }
+
+    /* Portfolio */
+    .portfolio-grid {
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px,1fr));
+      gap:20px;
+    }
+    .portfolio-item {
+      position:relative;
+      overflow:hidden;
+      border-radius:15px;
+      cursor:pointer;
+      transition:0.3s;
+    }
+    .portfolio-item img {
+      width:100%; display:block;
+      transition: transform 0.5s, filter 0.5s;
+    }
+    .portfolio-item:hover img { transform: scale(1.1); filter: brightness(0.7); }
+    .portfolio-item div {
+      position:absolute;
+      bottom:0; left:0; width:100%;
+      padding:15px;
+      background:rgba(0,0,0,0.6);
+      color:white;
+      text-align:center;
+      opacity:0;
+      transition:0.3s;
+    }
+    .portfolio-item:hover div { opacity:1; }
+
+    /* Contact */
+    .contact-form { max-width:600px; margin:auto; display:flex; flex-direction:column; gap:20px; }
+    .contact-form input, .contact-form textarea {
+      padding:15px; border-radius:15px; border:none; box-shadow:0 5px 15px rgba(0,0,0,0.1); font-size:1rem;
+      transition:0.3s;
+    }
+    .contact-form input:focus, .contact-form textarea:focus { transform:scale(1.02); outline:none; }
+    .contact-form button {
+      padding:15px; border:none; border-radius:15px;
+      background: linear-gradient(90deg,#6a11cb,#2575fc);
+      color:white; font-size:1.1rem; cursor:pointer;
+      transition:0.3s;
+    }
+    .contact-form button:hover { background: linear-gradient(90deg,#2575fc,#6a11cb); transform:scale(1.05); }
+
+    /* Footer */
+    footer { text-align:center; padding:30px; background:#222; color:white; margin-top:50px; }
+
+    /* Responsive */
+    @media(max-width:768px) {
+      .hero h1 { font-size:2rem; padding:0 10px; }
+      .about-content { flex-direction:column; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header id="header">
+    <nav>
+      <a href="#about">About</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <h1>Creating Modern & Interactive Web Experiences</h1>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>About Me</h2>
+    <div class="about-content">
+      <div class="about-text">
+        <p>Salom! Men Feruza Sharipova, UI/UX dizayner va web developer. Men zamonaviy va interaktiv saytlar yaratishni yaxshi ko‘raman. Figma, HTML, CSS va JavaScript bilan ishlayman.</p>
+        <p>Mening portfolioimni ko‘rish va men bilan bog‘lanish uchun pastdagi bo‘limga o‘ting.</p>
+      </div>
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1581091012184-7d9b9c9b7a2c?auto=format&fit=crop&w=800&q=80" alt="Feruza">
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio">
+    <h2>Portfolio</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1559028012-481b8f3e40a5?auto=format&fit=crop&w=800&q=80" alt="Project 1">
+        <div>Project 1</div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1581091870624-3f3dfbe7a48b?auto=format&fit=crop&w=800&q=80" alt="Project 2">
+        <div>Project 2</div>
+      </div>
+      <div class="portfolio-item">
+        <img src="https://images.unsplash.com/photo-1581092588421-9f0d5aa8396d?auto=format&fit=crop&w=800&q=80" alt="Project 3">
+        <div>Project 3</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your Message" rows="5" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2026 Feruza Sharipova. All Rights Reserved.
+  </footer>
+
+  <script>
+    // Header scroll effect
+    window.addEventListener('scroll', function() {
+      const header = document.getElementById('header');
+      if(window.scrollY > 50) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+  </script>
+</body>
+</html>
